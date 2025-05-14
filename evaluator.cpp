@@ -8,11 +8,12 @@
 using namespace std;
 
 double Calculate(double n1, double n2, char operation);
-bool IsInteger(string& token);
+bool IsValidNumber(string& token);
+
 
 double Evaluate(const string& postfix, bool& error){
 
-	if (postfix.length() == 0 || postfix.length() < 3) {
+	if (postfix.length() == 0) {
 		error = true;
 		return -1;
 	}
@@ -20,14 +21,15 @@ double Evaluate(const string& postfix, bool& error){
 	stack<double> stack;
     vector<string> token;
     string currentToken;
-    for (char ch : postfix) {
-    	if (ch == ' ') {
+    for (size_t i = 0; i < postfix.length(); i++) {
+    	char current = postfix.at(i);
+      	if (current == ' ') {
         	if (!currentToken.empty()) {
             	token.push_back(currentToken);
                 currentToken.clear();
             }
         } else {
-          currentToken += ch;
+          currentToken += current;
         }
     }
 	if (!currentToken.empty()) {
@@ -35,9 +37,10 @@ double Evaluate(const string& postfix, bool& error){
     }
 
 	for (size_t i = 0; i < token.size(); i++) {
-     	if (IsInteger(token[i])) {
+     	if (IsValidNumber(token[i])) {
         	stack.push(stod(token[i]));
-        } else if (token[i].length() == 1 && (token[i][0] == '+' || token[i][0] == '-' || token[i][0] == '*' || token[i][0] == '/' || token[i][0] == '^') && stack.size() >= 2) {
+        } else if (token[i].length() == 1 && (token[i][0] == '+' || token[i][0] == '-' ||
+          token[i][0] == '*' || token[i][0] == '/' || token[i][0] == '^') && stack.size() >= 2) {
 			double operand2 = stack.top(); stack.pop();
             double operand1 = stack.top(); stack.pop();
 
@@ -78,11 +81,12 @@ double Calculate(double n1, double n2, char operation) {
     }
 }
 
-bool IsInteger(string& token) {
+
+bool IsValidNumber(string& token) {
 	for (size_t i = 0; i < token.length(); i++) {
 		char test = token[i];
 		if (!(test == '0' || test == '1' || test == '2' || test == '3' || test == '4' ||
-			  test == '5' || test == '6' || test == '7' || test == '8' || test == '9')) {
+			  test == '5' || test == '6' || test == '7' || test == '8' || test == '9' || test == '.')) {
 			return false;
 			}
 	}
