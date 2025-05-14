@@ -24,8 +24,9 @@ bool IsValidNumber(string& token); 							// Checks whether the given token is v
 /**
  * Evaluate function
  * Evaluates a postfix expression passed as a string and returns the result of the expression
- * @param postfix postfix string reference to compute
- * @error error reference, false if the expression doesnt has and error, true if any error in the post fix expression
+ * @param postfix string representing the postfix expression to evaluate
+ * @param error reference to a boolean, sets true if an error occurs, otherwise sets to false
+ * @return result of evaluating the postfix expression, or -1 if invalid expression or error occurs
  */
 double Evaluate(const string& postfix, bool& error){
 
@@ -86,6 +87,7 @@ double Evaluate(const string& postfix, bool& error){
  * @param n1 operand 1
  * @param n2 operand 2
  * @param operation operation to perform
+ * @result returns the result of the arithmetic operation
  */
 double Calculate(double n1, double n2, char operation) {
 	if (operation == '+') {									// Calculates addition
@@ -108,6 +110,7 @@ double Calculate(double n1, double n2, char operation) {
  * IsValidNumber function
  * Helper function to check if the toke is a valid number or not
  * @param token token to check if it's a valid number
+ * @result returns true if the token is a valid number, false otherwise
  */
 bool IsValidNumber(string& token) {
 	for (size_t i = 0; i < token.length(); i++) {
